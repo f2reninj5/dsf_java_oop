@@ -4,8 +4,8 @@ import java.util.function.Supplier;
 
 class User {
     private static int nextId = 0;
-    public final int id;
-    public final String name;
+    public int id;
+    public String name;
 
     public User(String name) {
         // write a constructor that assigns every user a different unique id
