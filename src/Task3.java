@@ -4,11 +4,7 @@ import java.util.function.Supplier;
 class StringUtils {
     public static boolean isPalindrome(String s) {
         // check if the string is the same backwards
-        String reversed = "";
-        for (int i = s.length() - 1; i >= 0; i--) {
-            reversed += s.charAt(i);
-        }
-        return reversed.equals(s);
+        return false;
     }
 }
 
