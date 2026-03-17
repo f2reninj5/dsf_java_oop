@@ -8,37 +8,23 @@ class Time {
 
     public Time(int hour, int minute, int second) throws IllegalArgumentException {
         // throw an exception if an argument is invalid
-        if (hour < 0 || hour > 23) {
-            throw new IllegalArgumentException("Hour must be between 0 and 23");
-        }
-        if (minute < 0 || minute > 59) {
-            throw new IllegalArgumentException("Minute must be between 0 and 59");
-        }
-        if (second < 0 || second > 59) {
-            throw new IllegalArgumentException("Second must be between 0 and 59");
-        }
 
-        this.hour = hour;
-        this.minute = minute;
-        this.second = second;
+        // set attributes
     }
 
     public static Time fromSeconds(int seconds) throws IllegalArgumentException {
         // return a Time object created from the number of seconds
-        int hour = seconds / (60 * 60);
-        int minute = (seconds % (60 * 60)) / 60;
-        int second = seconds % 60;
-        return new Time(hour, minute, second);
+        return null;
     }
 
     public String toString() {
         // return a String representation of the time
-        return String.format("%02d:%02d:%02d", hour, minute, second);
+        return null;
     }
 
     public int toSeconds() {
         // return the number of seconds since midnight
-        return hour * 60 * 60 + minute * 60 + second;
+        return -1;
     }
 }
 
@@ -54,8 +40,8 @@ class Time {
 
 class Test {
     public static boolean validConstructor1() {
-        Time t = new Time(0, 0, 0);
-        return t.hour == 0 && t.minute == 0 && t.second == 0;
+        Time t = new Time(0, 0, 1);
+        return t.hour == 0 && t.minute == 0 && t.second == 1;
     }
 
     public static boolean validConstructor2() {
