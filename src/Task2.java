@@ -8,8 +8,7 @@ class User {
     public final String name;
 
     public User(String name) {
-        this.id = nextId++;
-        this.name = name;
+        // write a constructor that assigns every user a different unique id
     }
 }
 
