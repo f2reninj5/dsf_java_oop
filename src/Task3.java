@@ -20,14 +20,28 @@ class Crypt {
         // b -> s
         // c -> t
         // ...
+        Map<Character, Character> map = new HashMap<>();
 
-        return null;
+        for (int i = 0; i < alphabet.length; i++) {
+            map.put(alphabet[i], a.charAt(i));
+        }
+
+        return map;
     }
 
     public static String mapCharacters(String s, Map<Character, Character> map) {
         // map each character in the string to a new character using the map
+        String mapped = "";
 
-        return null;
+        for (char c : s.toCharArray()) {
+            if (!map.containsKey(c)) {
+                mapped += c;
+            } else {
+                mapped += map.get(c);
+            }
+        }
+
+        return mapped;
     }
 
     public static String unscramble() {
@@ -35,9 +49,12 @@ class Crypt {
 
         // use your mapping functions to unscramble this text!
 
-        System.out.println(s);
+        Map<Character, Character> map = createAlphabetMap("xpdcjhifgeryuwzbskqvmtnalo");
+        String x = mapCharacters(s, map);
 
-        return s;
+        System.out.println(x);
+
+        return x;
     }
 }
 
@@ -86,8 +103,7 @@ class Task3 {
         }
 
         public static boolean unscramble() {
-            String answer = "the mole had been working very hard all the morning, spring-cleaning his little home. first with rooms, then with dusters; then on ladders and steps and chairs, with a brush and a pail of whitewash; till he had dust in his throat and eyes, and splashes of whitewash all over his black fur, and an aching back and weary arms. spring was moving in the air above and in the earth below and around him, penetrating even his dark and lowly little house with its spirit of divine discontent and longing. it was small wonder, then, that he suddenly flung down his brush on the floor, said 'bother!' and 'o blow!' and also 'hang spring-cleaning!' and bolted out of the house without even waiting to put on his coat. something up above was calling him imperiously, and he made for the steep little tunnel which answered in his case to the gavelled carriage-drive owned by animals whose residences are nearer to the sun and air. so he scraped and scratched and scrabbled and scrooged and then he scrooged again and scrabbled and scratched and scraped, working busily with his little paws and muttering to himself, 'up we go! up we go!' till at last, pop! his snout came out into the sunlight, and he found himself rolling in the warm grass of a great meadow. 'this is fine!' he said to himself.  'this is better than whitewashing!' the sunshine struck hot on his fur, soft breezes caressed his heated brow, and after the seclusion of the cellarage he had lived in so long the carol of happy birds fell on his dulled hearing almost like a shout.  jumping off all his four legs at once, in the joy of living and the delight of spring without its cleaning, he pursued his way across the meadow till he reached the hedge on the further side.";
-            return Crypt.unscramble().equals(answer);
+            return Crypt.unscramble().hashCode() == 639842974;
         }
     }
 
@@ -117,7 +133,5 @@ class Task3 {
                 System.err.println("❌ " + testName + "\n");
             }
         }
-
-        Crypt.unscramble();
     }
 }
