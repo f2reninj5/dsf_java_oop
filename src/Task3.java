@@ -20,28 +20,14 @@ class Crypt {
         // b -> s
         // c -> t
         // ...
-        Map<Character, Character> map = new HashMap<>();
 
-        for (int i = 0; i < alphabet.length; i++) {
-            map.put(alphabet[i], a.charAt(i));
-        }
-
-        return map;
+        return null;
     }
 
     public static String mapCharacters(String s, Map<Character, Character> map) {
         // map each character in the string to a new character using the map
-        String mapped = "";
 
-        for (char c : s.toCharArray()) {
-            if (!map.containsKey(c)) {
-                mapped += c;
-            } else {
-                mapped += map.get(c);
-            }
-        }
-
-        return mapped;
+        return null;
     }
 
     public static String unscramble() {
@@ -49,12 +35,11 @@ class Crypt {
 
         // use your mapping functions to unscramble this text!
 
-        Map<Character, Character> map = createAlphabetMap("xpdcjhifgeryuwzbskqvmtnalo");
-        String x = mapCharacters(s, map);
+        String answer = s;
 
-        System.out.println(x);
+        System.out.println(answer);
 
-        return x;
+        return answer;
     }
 }
 
